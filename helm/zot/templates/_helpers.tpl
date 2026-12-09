@@ -69,6 +69,20 @@ Create the name of the service account to use
 {{- end }}
 {{- end }}
 
+<<<<<<< HEAD
 {{- define "resource.vpa.enabled" -}}
 {{- if and (or (.Capabilities.APIVersions.Has "autoscaling.k8s.io/v1") (.Values.giantswarm.verticalPodAutoscaler.force)) (.Values.giantswarm.verticalPodAutoscaler.enabled) }}true{{ else }}false{{ end }}
 {{- end -}}
+=======
+{{/*
+Checksum of the data a config template renders, for the pod template's
+checksum annotations. Only the object's data is hashed, not its metadata: the
+labels carry the chart and app version, and a chart release that leaves the
+configuration unchanged must not restart the pods.
+Usage: include "zot.dataChecksum" (dict "template" "/configmap.yaml" "context" $)
+*/}}
+{{- define "zot.dataChecksum" -}}
+{{- $object := include (print .context.Template.BasePath .template) .context | fromYaml -}}
+{{- get $object "data" | toJson | sha256sum -}}
+{{- end }}
+>>>>>>> 78047189e31baeb5815a418e392d96af315a127c
