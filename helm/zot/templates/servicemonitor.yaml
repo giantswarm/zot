@@ -16,10 +16,19 @@ spec:
   {{- end }}
   selector:
     matchLabels:
+<<<<<<< HEAD
       {{- include "zot.labels" . | nindent 6 }}
   namespaceSelector:
     matchNames:
       - {{ .Release.Namespace | quote }}
+=======
+      {{- include "zot.selectorLabels" . | nindent 6 }}
+    matchExpressions:
+      - key: app.kubernetes.io/component
+        operator: NotIn
+        values:
+          - headless
+>>>>>>> 0430c642dba96ae89eaf4546b35d72584506d11b
   endpoints:
     - port: zot
       {{- if .Values.metrics.serviceMonitor.interval }}
@@ -52,6 +61,7 @@ spec:
           name: {{ include "zot.fullname" $ }}-sm-auth
           key: username
       {{- end }}
+<<<<<<< HEAD
 {{- if .Values.metrics.serviceMonitor.basicAuth }}
 ---
 apiVersion: v1
@@ -64,6 +74,11 @@ data:
   username: {{ print .Values.metrics.serviceMonitor.basicAuth.username | b64enc }}
   password: {{ print .Values.metrics.serviceMonitor.basicAuth.password | b64enc }}
 {{- end }}
+=======
+  namespaceSelector:
+    matchNames:
+      - {{ .Values.namespace | default .Release.Namespace }}
+>>>>>>> 0430c642dba96ae89eaf4546b35d72584506d11b
 {{- end }}
 {{- end }}
 {{- end }}
