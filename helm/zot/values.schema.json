@@ -615,7 +615,6 @@
           "type": "boolean"
         },
         "maxUnavailable": {
-          "default": "null",
           "description": "Maximum number/percentage of pods that can be unavailable during a\ndisruption. Mutually exclusive with `minAvailable`.",
           "required": [],
           "title": "maxUnavailable",
@@ -626,7 +625,6 @@
           ]
         },
         "minAvailable": {
-          "default": "null",
           "description": "Minimum number/percentage of pods that must remain available during a\ndisruption. Mutually exclusive with `maxUnavailable`.",
           "required": [],
           "title": "minAvailable",
@@ -729,7 +727,6 @@
           "type": "boolean"
         },
         "name": {
-          "default": "null",
           "description": "When create is true, this is the volumeClaimTemplate name (the \u003cvctName\u003e part\nabove). When create is false, this is the literal name of a pre-existing PVC.\nDefaults to '$CHART_RELEASE-pvc' if not set.",
           "required": [],
           "title": "name",
@@ -1195,7 +1192,6 @@
           "type": "object"
         },
         "clusterIP": {
-          "default": "null",
           "description": "Set to a static IP if a static IP is desired, only works when\ntype: ClusterIP",
           "required": [],
           "title": "clusterIP",
